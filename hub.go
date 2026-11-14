@@ -58,7 +58,7 @@ func (h *Hub) run() {
 		select {
 		case client := <-h.register:
 			h.clients[client] = true
-			log.Printf("Client connected: %s", client.Username)
+			log.Printf("Client connected: %s", client.username)
 
 		case client := <-h.unregister:
 			if _, ok := h.clients[client]; ok {
@@ -68,7 +68,7 @@ func (h *Hub) run() {
 				}
 				delete(h.clients, client)
 				close(client.send)
-				log.Printf("Client disconnected: %s", client.Username)
+				log.Printf("Client disconnected: %s", client.username)
 			}
 
 		case req := <-h.joinRoom:
@@ -90,7 +90,7 @@ func (h *Hub) handleMessage(client *Client, msg *Message) {
 	}
 
 	msg.Room = room
-	msg.Username = client.Username
+	msg.Username = client.username
 	h.broadcastToRoom(msg)
 }
 
@@ -112,20 +112,20 @@ func (h *Hub) handleJoinRoom(client *Client, room string) {
 
 	// Create room if it doesn't exist
 	if h.rooms[room] == nil {
-		h.rooms = make(map[string]map[*Client]bool)
+		h.rooms[room] = make(map[*Client]bool)
 		log.Printf("Room created: %s", room)
 	}
 
 	// Add client to room
 	h.rooms[room][client] = true
-	log.Printf("%s joined room: %s", client.Username, room)
+	log.Printf("%s joined room: %s", client.username, room)
 
 	// Notify room members
 	joinMsg := &Message{
 		Type:     "join",
 		Room:     room,
-		Username: client.Username,
-		Content:  client.Username + " joined the room",
+		Username: client.username,
+		Content:  client.username + " joined the room",
 	}
 	h.broadcastToRoom(joinMsg)
 }
@@ -139,8 +139,8 @@ func (h *Hub) removeFromRoom(client *Client, room string) {
 			leaveMsg := &Message{
 				Type:     "leave",
 				Room:     room,
-				Username: client.Username,
-				Content:  client.Username + " left the room",
+				Username: client.username,
+				Content:  client.username + " left the room",
 			}
 			h.broadcastToRoom(leaveMsg)
 
@@ -150,7 +150,7 @@ func (h *Hub) removeFromRoom(client *Client, room string) {
 				log.Printf("Room deleted: %s", room)
 			}
 
-			log.Printf("%s left the room: %s", client.Username, room)
+			log.Printf("%s left the room: %s", client.username, room)
 		}
 	}
 }

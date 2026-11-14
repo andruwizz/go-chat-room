@@ -27,7 +27,7 @@ type Client struct {
 	hub      *Hub
 	conn     *websocket.Conn
 	send     chan []byte // Buffered channel for outbound messages
-	Username string      // Display name
+	username string      // Display name
 }
 
 // readPump pumps messages from the WebSocket to the hub

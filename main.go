@@ -33,7 +33,7 @@ func serveWs(hub *Hub, w http.ResponseWriter, r *http.Request) {
 		hub:      hub,
 		conn:     conn,
 		send:     make(chan []byte, 255),
-		Username: username,
+		username: username,
 	}
 	client.hub.register <- client
 

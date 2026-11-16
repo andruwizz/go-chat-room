@@ -47,11 +47,11 @@ Each connection has a read pump and a write pump goroutine. All shared state (cl
 └── go.sum
 ```
 
+## Prerequisites
+
+- [Go](https://go.dev/dl/) 1.22+ (tested with Go 1.26)
+
 ## Getting Started
-
-### Prerequisites
-
-*   Go 1.25 or newer
 
 ### Run
 

@@ -57,7 +57,7 @@ Each connection has a read pump and a write pump goroutine. All shared state (cl
 
 ```bash
 git clone <repo-url>
-cd go-chat
+cd go-chat-room
 go run .
 ```
 
@@ -66,8 +66,8 @@ Open <http://localhost:8080> in one or more browser tabs and start chatting.
 ### Build
 
 ```bash
-go build -o go-chat .
-./go-chat
+go build -o go-chat-room .
+./go-chat-room
 ```
 
 > The server serves `./static` relative to the working directory, so run it from the project root.

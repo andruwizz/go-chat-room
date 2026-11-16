@@ -1,4 +1,4 @@
-# Go Chat
+# Go Chat Room
 
 A simple real-time, room-based chat application written in Go using [Gorilla WebSocket](https://github.com/gorilla/websocket), with a lightweight browser frontend.
 
